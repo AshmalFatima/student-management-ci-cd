@@ -6,7 +6,7 @@ pipeline {
     }
 
     environment {
-        EMAIL_TO = 'your.email@gmail.com'
+        EMAIL_TO = 'ashmalfatima25@gmail.com'
     }
 
     options {
