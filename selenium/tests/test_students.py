@@ -1,9 +1,11 @@
+
 import os
 import uuid
 import pytest
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -11,19 +13,18 @@ from selenium.webdriver.support import expected_conditions as EC
 @pytest.fixture
 def browser():
     options = webdriver.ChromeOptions()
-    options.add_argument("--headless=new")
+    options.binary_location = "/usr/bin/chromium"
+    options.add_argument("--headless")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
 
-    driver = webdriver.Remote(
-        command_executor=os.getenv(
-            "SELENIUM_URL", "http://selenium:4444/wd/hub"
-        ),
-        options=options
-    )
+    service = Service("/usr/bin/chromedriver")
+    driver = webdriver.Chrome(service=service, options=options)
 
     driver.get(os.getenv("APP_URL", "http://app:3000"))
+
     yield driver
+
     driver.quit()
 
 
@@ -32,7 +33,9 @@ def add_student(driver, name):
 
     driver.find_element(By.ID, "name").send_keys(name)
     driver.find_element(By.ID, "email").send_keys(email)
-    driver.find_element(By.ID, "department").send_keys("Software Engineering")
+    driver.find_element(By.ID, "department").send_keys(
+        "Software Engineering"
+    )
     driver.find_element(
         By.CSS_SELECTOR, "#studentForm button[type='submit']"
     ).click()
