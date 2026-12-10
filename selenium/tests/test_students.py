@@ -2,6 +2,7 @@
 import os
 import uuid
 import pytest
+import socket
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -22,7 +23,8 @@ def browser():
     service = Service("/usr/bin/chromedriver")
     driver = webdriver.Chrome(service=service, options=options)
 
-    driver.get("http://app:3000")
+    app_ip = socket.gethostbyname("app")
+    driver.get(f"http://{app_ip}:3000")
 
     yield driver
 
