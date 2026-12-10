@@ -17,11 +17,12 @@ def browser():
     options.add_argument("--headless")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--no-proxy-server")
 
     service = Service("/usr/bin/chromedriver")
     driver = webdriver.Chrome(service=service, options=options)
 
-    driver.get(os.getenv("APP_URL", "http://app:3000"))
+    driver.get("http://app:3000")
 
     yield driver
 
