@@ -9,6 +9,9 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME || "student_db",
   waitForConnections: true,
   connectionLimit: 10,
+
+  // Fix MySQL 8 authentication
+  allowPublicKeyRetrieval: true,
 });
 
 // Create students table and retry until MySQL is ready
